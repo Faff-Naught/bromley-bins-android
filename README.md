@@ -27,21 +27,29 @@ preference sticks. Hide all visible types to try the empty state.
 
 ### macOS development
 
-Install Android Studio and Android SDK Platform 36. Open the cloned folder
-in Android Studio, or run the following from the project root in Terminal.
-These paths assume the standard Android Studio and SDK locations.
+Install Android Studio and a JDK 21 distribution. In Android Studio's
+**SDK Manager**, install **Android SDK Platform 36**, **Android SDK Build-Tools**
+35.0.0 (used by Gradle) and 36.0.0 (used for verification), and **Android SDK
+Platform-Tools**. To run the app on Apple Silicon,
+install **Android Emulator** and create a virtual device with an ARM64 system
+image. Select JDK 21 as Android Studio's Gradle JDK for this project's
+Gradle 8.14.5 wrapper, including on Studio versions that bundle JBR 25.
 
-```sh
-export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
+In zsh, run the following from the project root. If Android Studio lists a
+different SDK location, use that path for `ANDROID_HOME`.
+
+```zsh
+export JAVA_HOME="$(/usr/libexec/java_home -v 21)"
 export ANDROID_HOME="$HOME/Library/Android/sdk"
-export PATH="$ANDROID_HOME/platform-tools:$PATH"
+export PATH="$HOME/.local/bin:$JAVA_HOME/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
 ./gradlew :app:testDebugUnitTest :app:assembleDebug :app:lintDebug
 ```
 
-For an emulator on Apple Silicon, choose an ARM64 system image. The Mac
-generates its own debug key. Use an emulator or a fresh installation if
-your phone already has a debug build signed on another computer. The
-existing Windows upload key is only needed for signed releases.
+To keep these settings, add the exports to your zsh profile outside the
+checkout. Keep SDK paths in local.properties and IDE-specific Gradle settings
+in .gradle/config.properties if needed. Both files are ignored by Git.
+The Mac generates its own debug key. Use an emulator or a fresh installation
+if your phone already has a debug build signed on another computer.
 
 ### Address lookup
 
@@ -117,6 +125,8 @@ and declarations. The development ID remains `dev.local.binpreview` for
 in-place upgrades. Debug and Play builds have separate data. The Android
 implementation and illustrations are original.
 
+### Windows release build
+
 From PowerShell on the Windows profile that holds the upload key, run
 `.\tools\Build-Internal.ps1` to produce and verify the signed release AAB.
 The script name predates the production launch. It does not upload to any track.
@@ -137,3 +147,67 @@ path), `BROMLEY_STORE_PASSWORD`, `BROMLEY_KEY_ALIAS` and `BROMLEY_KEY_PASSWORD`
 through its secret manager and run `.\gradlew.bat :app:bundleRelease`.
 Without signing variables plain Gradle produces an unsigned bundle.
 Increment versionCode before uploading another build to the same Play app.
+
+### macOS release build
+
+Download the standalone `bundletool-all-*.jar` from
+[Google's bundletool releases](https://github.com/google/bundletool/releases).
+For example, save version 1.18.3 as
+`$HOME/.local/share/bundletool/bundletool-1.18.3.jar` and place the
+following launcher at `$HOME/.local/bin/bundletool`. Create the two folders
+if needed.
+
+```sh
+#!/bin/sh
+exec "$JAVA_HOME/bin/java" -jar "$HOME/.local/share/bundletool/bundletool-1.18.3.jar" "$@"
+```
+
+In the zsh session configured above, make the launcher executable and verify
+it is on `PATH`. The release helper uses it to check the bundle manifest.
+
+```zsh
+chmod 755 "$HOME/.local/bin/bundletool"
+bundletool version
+```
+
+Use the existing upload keystore at
+`$HOME/.android/bromley-bins-upload/mac-upload.p12`. Keep the folder at mode
+`700` and the file at mode `600`.
+
+```zsh
+chmod 700 "$HOME/.android/bromley-bins-upload"
+chmod 600 "$HOME/.android/bromley-bins-upload/mac-upload.p12"
+```
+
+Keep the existing keystore in place. If it is missing, restore the existing
+upload key from your secure backup. Store the keystore password in the
+macOS Keychain once by running this command in Terminal. Leave `-w` last
+with no value and enter the password at the hidden prompt.
+
+```zsh
+/usr/bin/security add-generic-password -a bromley-bins-upload -s com.faffnaught.bromleybins.upload -l 'Bromley Bins Android upload' -w
+```
+
+From the project root, run the local release helper.
+
+```zsh
+./tools/Build-Internal.sh
+```
+
+The helper reads the shared store and key password from Keychain at build
+time. Keep all four `BROMLEY_*` signing variables unset in your shell.
+After the first successful online build, use `./tools/Build-Internal.sh --offline`
+to build with Gradle's cached dependencies while travelling.
+
+The helper runs release unit tests and lint, checks the APK and AAB signatures
+and verifies the package ID `com.faffnaught.bromleybins`. It compares the
+signing certificate with the Windows upload key's SHA-256 fingerprint
+`5B:B0:16:06:E2:E5:A0:8F:AA:49:D8:4A:CB:18:D0:8E:BA:A7:02:17:CD:BA:7B:11:7B:EF:68:FE:42:61:64:55`.
+
+- Signed AAB at `app/build/outputs/bundle/release/app-release.aab`
+- Signed APK for local testing at `app/build/outputs/apk/release/app-release.apk`
+
+The helper prints SHA-256 file checksums. Save the verified AAB outside the
+build directory as `Bromley-Bins-<versionName>-<versionCode>.aab` alongside
+its checksum before running a clean build. Both artifacts stay local.
+Upload and publishing are separate Play Console steps.
