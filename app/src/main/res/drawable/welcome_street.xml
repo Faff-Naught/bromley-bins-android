@@ -1,0 +1,47 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="360dp"
+    android:height="180dp"
+    android:viewportWidth="360"
+    android:viewportHeight="180">
+
+    <!-- Soft-edged landscape panel -->
+    <path android:fillColor="#DCECE3" android:pathData="M18,0h324a18,18 0,0 1,18 18v144a18,18 0,0 1,-18 18h-324a18,18 0,0 1,-18 -18v-144a18,18 0,0 1,18 -18z" />
+    <path android:fillColor="#B8D5C5" android:pathData="M0,112Q42,85 82,109Q121,85 158,110Q204,82 243,107Q297,78 360,106V180H0Z" />
+    <path android:fillColor="#F3A66E" android:pathData="M285,35a17,17 0,1 0,34,0a17,17 0,1 0,-34,0Z" />
+    <path android:fillColor="#F7F8F3" android:pathData="M29,30h2v8h-2zM25,34h10v2h-10zM259,22h2v8h-2zM255,26h10v2h-10z" />
+
+    <!-- South London semis -->
+    <path android:fillColor="#B95F4D" android:pathData="M38,114V55L75,28L112,55V114Z M48,46V26H58V44Z" />
+    <path android:fillColor="#D17A60" android:pathData="M112,114V55L151,28L190,55V114Z M170,47V25H180V48Z" />
+    <path android:fillColor="#8B493F" android:pathData="M46,24h14v4H46Z M168,23h14v4H168Z" />
+    <path android:fillColor="#0B5048" android:pathData="M31,57L75,23L119,57L114,62L75,32L36,62Z" />
+    <path android:fillColor="#0B5048" android:pathData="M104,57L151,22L198,57L193,62L151,31L109,62Z" />
+    <path android:fillColor="#F7F8F3" android:pathData="M49,56h13v14h-13zM82,56h13v14h-13zM126,55h13v14h-13zM161,55h13v14h-13z" />
+    <path android:fillColor="#F3A66E" android:pathData="M51,58h9v10h-9zM84,58h9v10h-9zM128,57h9v10h-9zM163,57h9v10h-9z" />
+    <path android:fillColor="#8B493F" android:pathData="M38,76h152v3H38Z" />
+    <path android:fillColor="#F7F8F3" android:pathData="M83,84h18v30H83ZM124,84h18v30H124ZM47,84h26v22H47ZM154,84h26v22H154Z" />
+    <path android:fillColor="#0B5048" android:pathData="M86,87h12v27H86ZM127,87h12v27H127ZM50,87h8v16H50ZM61,87h9v16H61ZM157,87h9v16H157ZM169,87h8v16H169Z" />
+    <path android:fillColor="#FFCB83" android:pathData="M88,91h8v6h-8ZM129,91h8v6h-8Z" />
+    <path android:fillColor="#79A385" android:pathData="M0,119Q14,87 34,108Q56,94 80,115V127H0Z M148,125V112Q160,98 179,106Q210,93 212,125Z" />
+    <path android:fillColor="#F7F8F3" android:pathData="M84,114H100L96,130H73ZM125,114H141L151,132H128Z" />
+
+    <!-- Tree and pavement -->
+    <path android:fillColor="#41776C" android:pathData="M0,128h360v52h-360z" />
+    <path android:fillColor="#F7F8F3" android:pathData="M0,127Q91,121 180,128Q276,134 360,124V135Q255,143 173,136Q73,130 0,138Z" />
+    <path android:fillColor="#91624E" android:pathData="M214,109h9v24h-9z" />
+    <path android:fillColor="#568C6F" android:pathData="M196,102a22,22 0,1 0,44,0a22,22 0,1 0,-44,0Z" />
+    <path android:fillColor="#6B9A79" android:pathData="M188,110a14,14 0,1 0,28,0a14,14 0,1 0,-28,0Z" />
+    <path android:fillColor="#6B9A79" android:pathData="M218,111a15,15 0,1 0,30,0a15,15 0,1 0,-30,0Z" />
+    <path android:fillColor="#B8D5C5" android:pathData="M210,95a3,3 0,1 0,6,0a3,3 0,1 0,-6,0Z" />
+    <path android:fillColor="#B8D5C5" android:pathData="M226,104a2,2 0,1 0,4,0a2,2 0,1 0,-4,0Z" />
+
+    <!-- Paired kerbside bins -->
+    <path android:fillColor="#153832" android:pathData="M251,160h7v9h-7ZM270,160h7v9h-7ZM292,160h7v9h-7ZM308,160h7v9h-7Z" />
+    <path android:fillColor="#9AE6BE" android:pathData="M243,101h41l-4,59q-1,5 -6,5h-21q-6,0 -6,-5z" />
+    <path android:fillColor="#0B5048" android:pathData="M241,99h45v8h-45zM255,93h17v6h-17z" />
+    <path android:strokeColor="#0B5048" android:strokeWidth="5" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M254,133L261,140L273,127" />
+    <path android:fillColor="#F3A66E" android:pathData="M288,122h30l-3,38q-1,5 -6,5h-13q-5,0 -5,-5z" />
+    <path android:fillColor="#D98458" android:pathData="M285,118h36v7h-36zM289,115h28v4h-28z" />
+    <path android:fillColor="#F7F8F3" android:pathData="M296,130h2v23h-2zM309,130h2v23h-2z" />
+    <path android:fillColor="#153832" android:pathData="M231,169h94v2h-94z" />
+</vector>

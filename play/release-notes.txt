@@ -1,0 +1,3 @@
+<en-GB>
+Welcome to Bromley Bins for Android. See which bins go out next, choose the collections you want to follow and add a resizable widget to your home screen. You can set an evening reminder and check saved dates offline. Try the sample schedule without entering an address.
+</en-GB>

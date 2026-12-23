@@ -1,0 +1,71 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+    id 'org.jetbrains.kotlin.plugin.compose'
+}
+
+android {
+    namespace 'dev.local.binpreview'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'com.faffnaught.bromleybins'
+        minSdk 26
+        targetSdk 36
+        versionCode 8
+        versionName '1.0.0'
+    }
+    signingConfigs {
+        release {
+            def signingNames = ['BROMLEY_STORE_FILE', 'BROMLEY_STORE_PASSWORD', 'BROMLEY_KEY_ALIAS', 'BROMLEY_KEY_PASSWORD']
+            def signingValues = signingNames.collectEntries { name -> [(name): System.getenv(name)] }
+            def supplied = signingValues.values().count { it != null && !it.isBlank() }
+            if (supplied > 0 && supplied != signingNames.size()) {
+                throw new GradleException("Release signing requires all four environment variables: ${signingNames.join(', ')}")
+            }
+            if (supplied == signingNames.size()) {
+                storeFile file(signingValues.BROMLEY_STORE_FILE)
+                storePassword signingValues.BROMLEY_STORE_PASSWORD
+                keyAlias signingValues.BROMLEY_KEY_ALIAS
+                keyPassword signingValues.BROMLEY_KEY_PASSWORD
+            }
+        }
+    }
+    buildTypes {
+        release {
+            if (signingConfigs.release.storeFile != null) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+    buildFeatures { compose true }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+androidComponents {
+    onVariants(selector().withBuildType('debug')) { variant ->
+        variant.applicationId.set('dev.local.binpreview')
+    }
+}
+kotlin {
+    compilerOptions { jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17 }
+}
+
+dependencies {
+    implementation platform('androidx.compose:compose-bom:2025.10.01')
+    implementation 'androidx.activity:activity-compose:1.11.0'
+    implementation 'androidx.lifecycle:lifecycle-runtime-compose:2.9.4'
+    implementation 'androidx.lifecycle:lifecycle-viewmodel-ktx:2.9.4'
+    implementation 'org.jsoup:jsoup:1.21.2'
+    implementation 'androidx.work:work-runtime-ktx:2.10.5'
+    implementation 'androidx.compose.material3:material3'
+    implementation 'androidx.compose.material:material-icons-core'
+    implementation 'androidx.compose.foundation:foundation'
+    implementation 'androidx.compose.ui:ui'
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.json:json:20250517'
+    testImplementation 'org.jetbrains.kotlinx:kotlinx-coroutines-test:1.9.0'
+}

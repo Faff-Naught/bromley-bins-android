@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_next_collection">Next collection</string>
+    <string name="widget_empty_heading">No bins</string>
+    <string name="widget_sample">SAMPLE</string>
+    <string name="widget_saved">SAVED</string>
+    <string name="widget_unavailable_heading">Schedule unavailable</string>
+    <string name="widget_unavailable">Open Bromley Bins to refresh your saved address schedule.</string>
+    <string name="widget_empty_message">Open the app to check dates and bin filters.</string>
+    <string name="widget_date_placeholder">Tomorrow</string>
+    <string name="widget_bins_placeholder">Food · Paper · General</string>
+    <string name="widget_description">Resize to see the next date, bin icons or full collection details.</string>
+    <string name="widget_refresh">Refresh</string>
+    <string name="widget_open">Open app</string>
+    <string name="widget_empty_tile">None</string>
+    <string name="widget_short_status">%1$s · %2$s</string>
+    <string name="widget_bin_food">Food</string>
+    <string name="widget_bin_recycling">Recycling</string>
+    <string name="widget_bin_paper">Paper</string>
+    <string name="widget_bin_refuse">General</string>
+    <string name="widget_bin_garden">Garden</string>
+    <string name="widget_bin_other">Other</string>
+</resources>
