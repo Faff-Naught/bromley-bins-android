@@ -1,6 +1,6 @@
 package dev.local.binpreview
 
-import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.selection.toggleable
@@ -40,11 +40,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.CornerRadius
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -300,21 +298,9 @@ private fun AboutAndPrivacy() {
 
 @Composable
 private fun BinIllustration(bin: BinType, modifier: Modifier = Modifier) {
-    val body = when (bin) {
-        BinType.FOOD -> Color(0xFFF2A45E)
-        BinType.RECYCLING -> Color(0xFF65B9A3)
-        BinType.PAPER -> Color(0xFF79A9D2)
-        BinType.REFUSE -> Color(0xFF97A2A0)
-        BinType.GARDEN -> Color(0xFF9DBB69)
-        BinType.OTHER -> Color(0xFFB29BC8)
-    }
-    Canvas(modifier) {
-        val w = size.width; val h = size.height
-        val x = w * .17f; val y = h * .2f; val bw = w * .66f; val bh = h * .7f
-        drawRoundRect(body, Offset(x, y), Size(bw, bh), CornerRadius(w * .12f))
-        drawRoundRect(body.copy(red = (body.red * .82f).coerceAtMost(1f), green = (body.green * .82f).coerceAtMost(1f), blue = (body.blue * .82f).coerceAtMost(1f)), Offset(x - w * .02f, y - h * .1f), Size(bw + w * .04f, h * .13f), CornerRadius(w * .08f))
-        drawLine(Color.White.copy(alpha = .7f), Offset(w * .34f, y + h * .16f), Offset(w * .34f, y + bh * .83f), strokeWidth = w * .055f)
-        drawCircle(Color(0xFF243B38), w * .075f, Offset(x + bw * .28f, h * .94f))
-        drawCircle(Color(0xFF243B38), w * .075f, Offset(x + bw * .74f, h * .94f))
-    }
+    Image(
+        painter = painterResource(bin.illustrationRes),
+        contentDescription = null, // Each row already announces its collection label.
+        modifier = modifier
+    )
 }

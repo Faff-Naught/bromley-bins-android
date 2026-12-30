@@ -9,9 +9,11 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class CollectionsApiTest {
+    // Synthetic ID used only in local parser tests.
+    private val fixtureId = "0000000"
     private val payload = """
         {
-          "propertyId":"3642936",
+          "propertyId":"$fixtureId",
           "collections":[
             {"date":"2026-12-29","type":"Food Waste collection","label":"Food Waste","normalizedType":"food"},
             {"date":"2027-01-05","normalizedType":"paper"},
@@ -26,9 +28,9 @@ class CollectionsApiTest {
 
     @Test
     fun parsesAndGroupsSortedCollections() {
-        val schedule = parseSchedule(payload, "3642936")
+        val schedule = parseSchedule(payload, fixtureId)
 
-        assertEquals("3642936", schedule.propertyId)
+        assertEquals(fixtureId, schedule.propertyId)
         assertFalse(schedule.isSample)
         assertEquals(Instant.parse("2026-12-22T10:13:45.919Z"), schedule.lastUpdated)
         assertFalse(schedule.stale)
@@ -44,21 +46,21 @@ class CollectionsApiTest {
 
     @Test
     fun parsesStaleTrue() {
-        assertTrue(parseSchedule(payload.replace("\"stale\":false", "\"stale\":true"), "3642936").stale)
+        assertTrue(parseSchedule(payload.replace("\"stale\":false", "\"stale\":true"), fixtureId).stale)
     }
 
     @Test
     fun rejectsWrongPropertyIdAndMalformedExpectedId() {
         assertFails { parseSchedule(payload, "123") }
-        assertFails { parseSchedule(payload, "36/42936") }
+        assertFails { parseSchedule(payload, "00/00000") }
     }
 
     @Test
     fun rejectsMalformedSchemaDatesAndTimestamps() {
-        assertFails { parseSchedule("{}", "3642936") }
-        assertFails { parseSchedule(payload.replace("2026-12-29", "not-a-date"), "3642936") }
-        assertFails { parseSchedule(payload.replace("2026-12-22T10:13:45.919Z", "yesterday"), "3642936") }
-        assertFails { parseSchedule(payload.replace("\"stale\":false", "\"stale\":\"false\""), "3642936") }
+        assertFails { parseSchedule("{}", fixtureId) }
+        assertFails { parseSchedule(payload.replace("2026-12-29", "not-a-date"), fixtureId) }
+        assertFails { parseSchedule(payload.replace("2026-12-22T10:13:45.919Z", "yesterday"), fixtureId) }
+        assertFails { parseSchedule(payload.replace("\"stale\":false", "\"stale\":\"false\""), fixtureId) }
     }
 
     private fun assertFails(block: () -> Unit) {

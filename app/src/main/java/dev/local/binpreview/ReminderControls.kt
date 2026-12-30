@@ -91,7 +91,7 @@ internal fun ReminderControls(days: List<CollectionDay>, hasAddress: Boolean) {
             } else feedback = "Allow notifications in app settings to turn on reminders."
             pendingEnable = false
         }
-        if (granted && notificationsAllowed) pendingTest?.let { postTest(it) }
+        if (BuildConfig.DEBUG && granted && notificationsAllowed) pendingTest?.let { postTest(it) }
         pendingTest = null
     }
 
@@ -164,13 +164,15 @@ internal fun ReminderControls(days: List<CollectionDay>, hasAddress: Boolean) {
             )
             Text(if (hasAddress) "Android may deliver reminders later to save battery." else "Sample dates never send automatic reminders.", color = ControlMuted, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 3.dp))
         }
-        Spacer(Modifier.height(10.dp))
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            val padding = PaddingValues(horizontal = 10.dp, vertical = 12.dp)
-            Button(onClick = { runTest("immediate") }, enabled = visibleBins, modifier = Modifier.weight(0.75f), contentPadding = padding, shape = RoundedCornerShape(14.dp)) { Text("Test now") }
-            Button(onClick = { runTest("delayed") }, enabled = visibleBins, modifier = Modifier.weight(1.25f), contentPadding = padding, shape = RoundedCornerShape(14.dp)) { Text("Test in background") }
+        if (BuildConfig.DEBUG) {
+            Spacer(Modifier.height(10.dp))
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                val padding = PaddingValues(horizontal = 10.dp, vertical = 12.dp)
+                Button(onClick = { runTest("immediate") }, enabled = visibleBins, modifier = Modifier.weight(0.75f), contentPadding = padding, shape = RoundedCornerShape(14.dp)) { Text("Test now") }
+                Button(onClick = { runTest("delayed") }, enabled = visibleBins, modifier = Modifier.weight(1.25f), contentPadding = padding, shape = RoundedCornerShape(14.dp)) { Text("Test in background") }
+            }
+            if (!visibleBins) Text("Choose at least one bin type to send a test.", color = ControlMuted, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 4.dp))
         }
-        if (!visibleBins) Text("Choose at least one bin type to send a test.", color = ControlMuted, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 4.dp))
         if (!notificationsAllowed && attemptedPermission) {
             Text("Notifications are not allowed for this app.", color = ControlMuted, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 5.dp))
             Text("Open notification settings", color = ControlTeal, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold,

@@ -1,14 +1,33 @@
 # Bromley Bins for Android
 
-A native Kotlin and Jetpack Compose app for Android 8.0 and above.
-Michael Wagstaff created [Bromley Bins for iOS](https://github.com/mwagstaff/bromley-bins)
-and runs the schedule service used with his permission. This community
-project is independent of Bromley Council.
+[Download Bromley Bins on Google Play](https://play.google.com/store/apps/details?id=com.faffnaught.bromleybins)
+for Android 8.0 and later in the UK. Free, with no ads or sign-in.
 
-First launch offers address lookup or a labelled sample. Back from the
-initial lookup returns to the welcome screen. The sample choice persists
-until a property is selected. Forgetting a property restores the welcome
-screen. An unavailable live schedule never falls back to the sample.
+See which bins go out next, set an evening reminder and check collection
+dates on a resizable home screen widget. Choose **View sample schedule**
+to try the app offline without entering an address.
+
+<p>
+  <img src="play/artwork/phone-1-welcome.png" width="30%" alt="Welcome screen with address lookup and sample options">
+  <img src="play/artwork/phone-2-sample.png" width="30%" alt="Sample schedule with upcoming bin collections">
+  <img src="play/artwork/phone-3-settings.png" width="30%" alt="Settings for bin filters and reminders">
+</p>
+
+Faff Naught Ltd (Faff:Naught) publishes this native Kotlin and Jetpack
+Compose app. Michael Wagstaff created [Bromley Bins for iOS](https://github.com/mwagstaff/bromley-bins)
+and runs the Sky No Limit schedule service used here with his permission.
+This independent community app does not represent Bromley Council.
+Check [the council website](https://recyclingservices.bromley.gov.uk/waste)
+for official dates.
+
+[App support](mailto:bromleybins@faffnaught.com) · [Privacy](https://faffnaught.com/bromley-bins/privacy/) · [Report a security issue](SECURITY.md) · [Contribute](CONTRIBUTING.md)
+
+## Developing and forking
+
+Use the sample and local test fixtures during development. Permission for
+this app to use the live schedule service does not extend automatically to
+forks. Arrange your own access with the operator or use your own backend
+before distributing a fork with live schedules.
 
 ## Try it
 
@@ -53,6 +72,10 @@ if your phone already has a debug build signed on another computer.
 
 ### Address lookup
 
+Back from the initial lookup returns to the welcome screen. The sample
+choice persists until a property is selected. An unavailable live schedule
+never falls back to the sample.
+
 Choose **Find your address** from the home screen or Settings. Enter a
 postcode and tap **Find addresses**. The app sends the postcode directly
 to [Bromley Council](https://recyclingservices.bromley.gov.uk/waste)
@@ -81,8 +104,10 @@ In Settings, pick a time for the day before collection. Times follow
 Europe/London even when the phone is abroad. The default is 19:00.
 Turn reminders on after connecting your first property. Android may delay
 delivery for battery management. **Sample dates never trigger automatic
-alerts.** To try delivery with at least
-one bin visible, choose one of the following actions.
+alerts.**
+
+Only debug builds show the reminder tests. With at least one bin visible,
+choose one of the following actions in Settings.
 
 - **Test now** posts a sample notification with the next visible bins.
 - **Test in background** requests a one-off alarm for about ten seconds
@@ -119,11 +144,19 @@ Check the council website if the saved dates look out of date.
 
 ## Google Play production
 
-See the [release checklist](play/README.md) for the confirmed release
+Version **1.0.0 (build 9)** is the first Google Play release. Release builds
+use R8 for code optimisation and resource shrinking. The reminder test
+controls are available only in debug builds.
+
+See the [release checklist](play/README.md) for the production
 application ID `com.faffnaught.bromleybins`, Play Console steps, artwork
 and declarations. The development ID remains `dev.local.binpreview` for
 in-place upgrades. Debug and Play builds have separate data. The Android
 implementation and illustrations are original.
+
+Only run the signing helpers from a trusted checkout after reviewing changes
+to the scripts, Gradle wrapper and build logic. Contributors can build and
+test both variants without signing credentials.
 
 ### Windows release build
 

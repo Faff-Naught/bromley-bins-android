@@ -1,14 +1,14 @@
 # Play Console declaration worksheet
 
-Review these suggested responses against the live console and the intended audience. Faff Naught Ltd makes the final declarations.
+Faff Naught Ltd publishes the app. Review this worksheet against Play Console when preparing an update. The live console holds the submitted declarations.
 
-| Section | Proposed response for 1.0.0 |
+| Section | Guidance for 1.0.0 |
 | --- | --- |
 | Privacy policy | https://faffnaught.com/bromley-bins/privacy/ |
 | App access | All features available without login, subscription, paid membership or special access. A live schedule depends on finding a supported Bromley property. Use the sample for a walkthrough. |
 | Ads and advertising ID | No ads. No advertising ID permission or advertising SDK. |
 | Government apps | Independent community utility. No official affiliation or authorisation claimed. It displays council information and does not submit government forms or reports. Source https://recyclingservices.bromley.gov.uk/waste |
-| Target audience | Proposed 18 and over, for adult householders managing bin collections. Confirm this describes the intended audience before selecting it. Do not treat it as the app’s content rating. |
+| Target audience | The intended audience is adult householders (18+). Leave the optional restriction on access by minors off. The separate European content rating is PEGI 3. |
 | Content rating | Use the IARC questionnaire for a utility, typically All other app types. Provide a monitored email. No violence, sexual content, profanity, gambling, controlled substances, user chat, public uploads, purchases or unrestricted web browsing. The app opens specific external pages in a browser. Use the rating calculated by IARC. |
 | Financial features | No financial features or payments. |
 | Health apps | No health or medical features. |
@@ -20,4 +20,4 @@ The [government information guidance](https://support.google.com/googleplay/andr
 
 ## Reviewer walkthrough
 
-No credentials are required. Tap **View sample schedule** to explore dates, filters, the home screen widget and test notifications. Sample dates never trigger automatic reminders. For live information, choose **Find your address**, enter a supported London Borough of Bromley postcode and choose a property. The app asks before sending its property ID to Sky No Limit. Cancel returns to the results. **Agree and get dates** loads the schedule. Automatic reminders require a live address and notification permission. **Settings → Forget** removes the saved property.
+No credentials are required. Tap **View sample schedule** to explore dates, filters and the home screen widget. Sample dates never trigger automatic reminders. For live information, choose **Find your address**, enter a supported London Borough of Bromley postcode and choose a property. The app asks before sending its property ID to Sky No Limit. Cancel returns to the results. **Agree and get dates** loads the schedule. Automatic reminders require a live address and notification permission. **Settings → Forget** removes the saved property.

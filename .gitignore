@@ -8,6 +8,7 @@ local.properties
 *.jks
 *.keystore
 *.key
+*.pem
 *.p12
 *.pfx
 *.secret
@@ -18,6 +19,7 @@ keystore.properties
 signing.properties
 *.apk
 *.aab
+mapping.txt
 .captures/
 .playwright-cli/
 output/playwright/

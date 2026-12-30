@@ -65,7 +65,7 @@ object Reminders {
     }
 
     fun sendTest(context: Context): Boolean {
-        if (!allowed(context)) return false
+        if (!BuildConfig.DEBUG || !allowed(context)) return false
         val today = java.time.LocalDate.now(London)
         val days = currentDays(context, today)
         val next = days.firstOrNull() ?: return false
@@ -73,7 +73,7 @@ object Reminders {
     }
 
     fun scheduleTest(context: Context): Boolean {
-        if (!allowed(context)) return false
+        if (!BuildConfig.DEBUG || !allowed(context)) return false
         val today = java.time.LocalDate.now(London)
         if (currentDays(context, today).isEmpty()) return false
         val intent = Intent(context, ReminderReceiver::class.java).setAction(context.packageName + ACTION_TEST_SUFFIX)
@@ -87,7 +87,7 @@ object Reminders {
     private fun deliver(context: Context, day: CollectionDay): Boolean = post(context, "Collection tomorrow", binSummary(day), ALARM_ID)
 
     internal fun sendBackgroundTest(context: Context): Boolean {
-        if (!allowed(context)) return false
+        if (!BuildConfig.DEBUG || !allowed(context)) return false
         val today = java.time.LocalDate.now(London)
         val next = currentDays(context, today).firstOrNull() ?: return false
         return post(context, "Notification test", "Background test · ${binSummary(next)}", 7344)
@@ -126,8 +126,10 @@ object Reminders {
 class ReminderReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent?) {
         if (intent?.action == context.packageName + ACTION_TEST_SUFFIX) {
-            val created = intent.getLongExtra(EXTRA_TEST_AT, Long.MAX_VALUE)
-            if (System.currentTimeMillis() - created in 0..1_800_000L) Reminders.sendBackgroundTest(context)
+            if (BuildConfig.DEBUG) {
+                val created = intent.getLongExtra(EXTRA_TEST_AT, Long.MAX_VALUE)
+                if (System.currentTimeMillis() - created in 0..1_800_000L) Reminders.sendBackgroundTest(context)
+            }
             return
         }
         if (intent?.action in setOf(Intent.ACTION_BOOT_COMPLETED, Intent.ACTION_TIME_CHANGED, Intent.ACTION_TIMEZONE_CHANGED, Intent.ACTION_MY_PACKAGE_REPLACED)) {

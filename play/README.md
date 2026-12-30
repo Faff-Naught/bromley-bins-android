@@ -1,30 +1,56 @@
 # Bromley Bins · Google Play production
 
-This is the first Android release candidate. The privacy page is live. No Play release has been submitted. The choices below are proposed for the Faff:Naught organisation account.
+[Bromley Bins is live on Google Play](https://play.google.com/store/apps/details?id=com.faffnaught.bromleybins)
+in the United Kingdom. Version 1.0.0 (build 9) was the first production
+release. The files here document that release and provide a starting point
+for updates.
 
 | Play Console field | Value |
 | --- | --- |
 | App name | Bromley Bins |
 | Package | `com.faffnaught.bromleybins` |
-| Release | 1.0.0 (8), Android 8+ (API 26), target Android 16 (API 36) |
+| Release | 1.0.0 (9), Android 8+ (API 26), target Android 16 (API 36) |
 | Type and category | App · Tools |
 | Language, country and price | English (United Kingdom) · United Kingdom only · Free |
 | Publisher | Faff Naught Ltd, trading as Faff:Naught |
-| Support and privacy email | hello@faffnaught.com |
+| App support email | bromleybins@faffnaught.com |
+| Privacy contact | hello@faffnaught.com |
 | Developer website | https://faffnaught.com/ |
 | Privacy policy | https://faffnaught.com/bromley-bins/privacy/ |
 
-## Submission order
+## Preparing the next update
 
-1. In the [Play Console](https://play.google.com/console/), check the Faff:Naught organisation account and whether Bromley Bins already exists. Use the values above when setting up the app. Confirm your public support inbox works. Review the declarations and terms as the publisher.
-2. Complete the [App content forms](https://support.google.com/googleplay/android-developer/answer/9859455?hl=en) with the [declaration worksheet](declarations.md) and [Data safety review](privacy-review.md). Verify the remaining operator questions before certifying the form. The policy URL is public and appears in the app.
-3. Copy [the listing](listing.md) into the English (UK) listing fields without Markdown. Use [the icon](artwork/icon.png), [feature graphic](artwork/feature.png) and three phone screenshots in numerical order. The screenshots use the labelled sample. The council source and independence statement belong in the full description.
-4. Select United Kingdom for production. Check the account has production access. Under **Test and release → Production**, create a release, review [Play App Signing](https://developer.android.com/studio/publish/app-signing) and choose a Google-generated app signing key for a new app. Keep the local upload key and its password backed up securely and separately.
-5. Upload only `Bromley-Bins-1.0.0-8.aab`. Check package, version, [target API](https://support.google.com/googleplay/android-developer/answer/11926878?hl=en) and signing identity. Paste [release notes](release-notes.txt) with the en-GB language tag. Review App Bundle Explorer, automated checks and any account-specific tasks.
-6. Review the release and changes in Publishing overview before sending for review. The [first production release](https://support.google.com/googleplay/android-developer/answer/9859348?hl=en) has no percentage rollout. Once approved it may go live across the selected market. No tester list is part of this plan.
+1. Open the existing Bromley Bins app in [Play Console](https://play.google.com/console/).
+   Check the package and the latest version code across all tracks. Use a new,
+   higher code for the next upload. Build 9 is already in use.
+2. Review the [declarations](declarations.md), [Data safety worksheet](privacy-review.md)
+   and [privacy policy](https://faffnaught.com/bromley-bins/privacy/) against the
+   actual app and current console forms. The worksheets are guidance for the
+   publisher. Play Console holds the submitted answers.
+3. Check the [UK listing](listing.md), [icon](artwork/icon.png),
+   [feature graphic](artwork/feature.png) and phone screenshots
+   ([welcome](artwork/phone-1-welcome.png), [sample](artwork/phone-2-sample.png),
+   [settings](artwork/phone-3-settings.png)). Use the labelled sample and keep
+   the council source and independence statement in the full description.
+   Update the [release notes](release-notes.txt) for the new version.
+4. Run the [development checks](../CONTRIBUTING.md#test-a-change) and the
+   [device checklist](tester-notes.md). Build with the existing upload key using
+   the [release instructions](../README.md#google-play-production).
+5. Verify the package, version and signing certificate. Archive the signed
+   bundle, APK, checksums, store materials and matching R8 mapping file
+   (`app/build/outputs/mapping/release/mapping.txt`) together outside Git.
+   Retain the mapping from that exact build for crash reports.
+6. Upload only the new signed AAB to the intended track. Check the bundle
+   details, country selection, release notes and automated checks. Review all
+   pending changes in Publishing overview before submission. Check the
+   publication settings separately before rollout.
 
 ## Final checks
 
-- Confirm the [published policy](https://faffnaught.com/bromley-bins/privacy/) still opens from a signed-out browser. Address lookup, the confirmation dialog and **Settings → About & privacy** all link to it.
-- Review the new permission flow and the [device checklist](tester-notes.md) on a phone. Check one real evening reminder and at least one background refresh. Disable alerts in the earlier debug app if both versions are installed.
-- Keep the signed AAB, the generated checksums and the release documentation together. Never upload the debug APK, developer keystore or whole preparation ZIP to Play. A sideloaded release APK uses a different signer from the Google-signed app after enrolment.
+- Open the published policy from a signed-out browser and from the app.
+- Check an evening reminder and a background refresh on a phone. Disable
+  alerts in any debug installation first.
+- Keep the upload key and password separate from the release archive.
+  Google Play signs distributed APKs with the app signing key. A locally
+  signed APK uses the upload key and cannot update a Play installation
+  signed with a different key.
