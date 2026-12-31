@@ -33,7 +33,8 @@ schedule, Settings and a resized widget. See the [device checklist](play/tester-
 Keep each pull request focused. Describe the user-visible change and how you
 tested it. Attach sample-only screenshots for visual changes. Leave release
 versioning and signing to the maintainers. Include the source and licence of
-any third-party material.
+any third-party material. Review the [code licence and artwork exclusions](README.md#licence-and-artwork)
+before proposing changes to code or graphics.
 
 The [iOS project](https://github.com/mwagstaff/bromley-bins) and the live
 schedule service are maintained separately. Use the offline sample for

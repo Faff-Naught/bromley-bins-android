@@ -29,6 +29,29 @@ this app to use the live schedule service does not extend automatically to
 forks. Arrange your own access with the operator or use your own backend
 before distributing a fork with live schedules.
 
+## Licence and artwork
+
+Faff Naught Ltd licenses its original Android source code, tests and build
+scripts under the [MIT Licence](LICENSE). This also covers the original code
+in the first Google Play release (tag `v1.0.0`). Keep the copyright and
+licence notice with copies or substantial portions of the code.
+
+The MIT grant excludes the Bromley Bins and Faff:Naught names, logos,
+branding and artwork. Their respective owners reserve those rights.
+The excluded artwork comprises the following files.
+
+- [Google Play graphics and screenshots](play/artwork/)
+- The launcher icon in [mipmap-anydpi](app/src/main/res/mipmap-anydpi/ic_launcher.xml)
+- The illustrations and icons in [drawable](app/src/main/res/drawable/) named
+  `bin_*.xml`, `ic_bin.xml`, `ic_bin_mono.xml`, `ic_notification.xml` and
+  `welcome_street.xml`
+
+Use your own branding and artwork for a distributed fork unless you have
+permission from the rights holders. The licence grants no rights to the
+separate iOS project or access to the live schedule service. Third-party
+components retain their own licences, including the Gradle wrapper under
+[Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0).
+
 ## Try it
 
 Open this folder in Android Studio with Android SDK 36 installed and run
